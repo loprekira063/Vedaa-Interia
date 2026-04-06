@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedaa Interia — Interior Designers in Ravet, Pune</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'DM Sans',sans-serif;font-weight:300;background:#F5EFE4;color:#2C2016;overflow-x:hidden;width:100%;max-width:100vw}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+:root{
+  --linen:#F5EFE4;--cream:#EDE5D4;--sand:#DDD0B8;--tan:#C8B898;
+  --brown:#7A5C3A;--espresso:#2C2016;--sage:#7A9068;--sage-lt:#A8BF98;
+  --sage-pale:#D8E8CC;--terra:#B8724A;--muted:#7A6850;
+  --border:rgba(122,92,58,0.14);--white:#FDFAF6;
+}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(245,239,228,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.2rem,4vw,3rem);height:60px;max-width:100%}
+.logo{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:300;letter-spacing:0.06em;color:var(--espresso);display:flex;align-items:center;gap:0.5rem}
+.logo-dot{width:20px;height:20px;border-radius:50%;background:var(--sage);flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2rem);list-style:none}
+.nav-links a{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.nav-links a:hover{color:var(--espresso)}
+.nav-cta{background:var(--espresso)!important;color:var(--linen)!important;padding:0.5rem 1.2rem;transition:background .3s!important}
+.nav-cta:hover{background:var(--brown)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--espresso);transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mob-nav{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:var(--linen);z-index:998;flex-direction:column;justify-content:center;align-items:center;gap:1.8rem}
+.mob-nav.open{display:flex}
+.mob-nav a{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:200;color:var(--espresso)}
+.mob-cta-btn{background:var(--sage)!important;color:white!important;font-family:'DM Sans',sans-serif!important;font-size:0.8rem!important;letter-spacing:0.15em;text-transform:uppercase;padding:0.85rem 2.5rem;margin-top:0.5rem}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;padding-top:60px}
+.hero-l{background:var(--linen);padding:clamp(2rem,5vw,4rem) clamp(1.2rem,4vw,3.5rem);display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border)}
+.hero-chip{display:inline-flex;align-items:center;gap:0.5rem;background:var(--sage-pale);color:var(--sage);padding:0.38rem 0.9rem 0.38rem 0.6rem;border-radius:100px;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:1.8rem;width:fit-content}
+.hero-chip-dot{width:16px;height:16px;background:var(--sage);border-radius:50%;flex-shrink:0}
+.hero-h{font-family:'Fraunces',serif;font-weight:200;font-size:clamp(2.6rem,5vw,4.8rem);line-height:1.05;color:var(--espresso);margin-bottom:1.4rem;letter-spacing:-0.01em}
+.hero-h em{font-style:italic;color:var(--sage)}
+.hero-stroke{display:block;-webkit-text-stroke:1.5px var(--tan);color:transparent}
+.hero-sub{font-size:clamp(0.82rem,1.4vw,0.92rem);color:var(--muted);line-height:1.85;max-width:400px;margin-bottom:2.2rem}
+.hero-btns{display:flex;flex-wrap:wrap;gap:0.7rem;margin-bottom:2.2rem}
+.btn-dark{display:inline-flex;align-items:center;gap:0.5rem;background:var(--espresso);color:var(--linen);padding:0.85rem 1.8rem;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;transition:background .3s;white-space:nowrap}
+.btn-dark:hover{background:var(--brown)}
+.btn-wa{display:inline-flex;align-items:center;gap:0.6rem;border:1px solid var(--border);color:var(--espresso);padding:0.85rem 1.4rem;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;background:white;transition:border-color .3s;white-space:nowrap}
+.btn-wa:hover{border-color:var(--sage)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border)}
+.hstat{padding:0.9rem 0.5rem;text-align:center;border-right:1px solid var(--border)}
+.hstat:last-child{border-right:none}
+.hstat-n{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:200;color:var(--brown);line-height:1}
+.hstat-l{font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:0.25rem}
+.hero-r{position:relative;overflow:hidden;background:var(--cream)}
+.hero-svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-badge{position:absolute;bottom:1.2rem;left:1.2rem;background:white;padding:0.9rem 1.2rem;box-shadow:0 4px 20px rgba(44,32,22,0.1);border-left:3px solid var(--sage)}
+.hb-label{font-size:0.57rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--sage);margin-bottom:0.25rem}
+.hb-val{font-family:'Fraunces',serif;font-size:0.9rem;font-weight:300;color:var(--espresso)}
+.hero-pill{position:absolute;top:1.2rem;right:1.2rem;background:var(--sage);color:white;padding:0.38rem 0.85rem;font-size:0.58rem;letter-spacing:0.16em;text-transform:uppercase}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-l{padding:2rem 1.2rem;border-right:none;border-bottom:1px solid var(--border)}
+  .hero-r{height:62vw}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .hero-stats .hstat:nth-child(2){border-right:none}
+  .hero-stats .hstat:nth-child(3){border-top:1px solid var(--border)}
+  .hero-stats .hstat:nth-child(4){border-top:1px solid var(--border);border-right:none}
+}
+
+/* TICKER */
+.ticker{background:var(--espresso);overflow:hidden;padding:0.8rem 0}
+.ticker-inner{display:flex;width:max-content;animation:tick 32s linear infinite}
+.tick-item{font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:0.88rem;color:rgba(237,229,212,0.5);white-space:nowrap;padding:0 2rem;display:flex;align-items:center;gap:2rem}
+.tick-item::after{content:'◆';font-style:normal;font-size:0.38rem;color:var(--sage-lt)}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION */
+.s{padding:clamp(3.5rem,7vw,6rem) clamp(1.2rem,5vw,4rem)}
+.sl{font-size:0.58rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);display:flex;align-items:center;gap:0.8rem;margin-bottom:0.9rem}
+.sl::before{content:'';width:1.6rem;height:1px;background:var(--sage)}
+.sh{font-family:'Fraunces',serif;font-weight:200;font-size:clamp(1.7rem,3.5vw,2.8rem);line-height:1.15;color:var(--espresso)}
+.sh em{font-style:italic;color:var(--sage)}
+
+/* ABOUT */
+.about-s{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,5rem);align-items:start;margin-top:3rem}
+.about-quote{font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:clamp(1.2rem,2vw,1.7rem);line-height:1.55;color:var(--espresso);border-left:2px solid var(--sage);padding-left:1.4rem;margin-bottom:2.2rem}
+.about-quote cite{display:block;margin-top:0.8rem;font-family:'DM Sans',sans-serif;font-style:normal;font-size:0.72rem;color:var(--muted)}
+.about-para{font-size:0.86rem;color:var(--muted);line-height:1.95;margin-bottom:1.1rem}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:2rem}
+.val{background:var(--cream);padding:1.2rem 1rem;transition:background .3s}
+.val:hover{background:var(--linen)}
+.val-i{font-size:1rem;margin-bottom:0.4rem}
+.val-t{font-size:0.78rem;font-weight:500;color:var(--espresso);margin-bottom:0.2rem}
+.val-d{font-size:0.72rem;color:var(--muted);line-height:1.6}
+.about-right{display:flex;flex-direction:column;gap:3px}
+.about-img{background:var(--sand);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:2rem}
+.about-img svg{width:100%;max-width:340px;height:auto}
+.about-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.astat{background:var(--linen);padding:1.1rem;text-align:center}
+.astat-n{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:200;color:var(--brown)}
+.astat-l{font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:0.2rem}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+
+/* SERVICES */
+.services-s{background:var(--linen)}
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:2.5rem}
+.svc-head p{font-size:0.85rem;color:var(--muted);line-height:1.9}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.svc{background:var(--linen);padding:2rem 1.6rem;position:relative;overflow:hidden;transition:background .4s}
+.svc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--sage-pale);transition:background .4s}
+.svc:hover{background:var(--white)}
+.svc:hover::after{background:var(--sage)}
+.svc-n{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:200;color:var(--sand);position:absolute;top:1rem;right:1.2rem;line-height:1;transition:color .4s}
+.svc:hover .svc-n{color:var(--tan)}
+.svc-ico{width:2.5rem;height:2.5rem;background:var(--sage-pale);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:1.2rem;transition:background .4s}
+.svc:hover .svc-ico{background:var(--sage-lt)}
+.svc-name{font-family:'Fraunces',serif;font-weight:300;font-size:1.05rem;color:var(--espresso);margin-bottom:0.6rem}
+.svc-desc{font-size:0.76rem;color:var(--muted);line-height:1.85}
+@media(max-width:900px){.svc-grid{grid-template-columns:1fr 1fr}.svc-head{grid-template-columns:1fr}}
+@media(max-width:480px){.svc-grid{grid-template-columns:1fr}}
+
+/* PROJECTS */
+.projects-s{background:var(--sand)}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.proj-see{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--sage);border-bottom:1px solid var(--sage);padding-bottom:0.2rem}
+.proj-layout{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--border)}
+.proj-list{background:var(--linen)}
+.prow{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .3s;gap:1rem;position:relative}
+.prow:last-child{border-bottom:none}
+.prow:hover,.prow.act{background:var(--cream)}
+.prow.act::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sage)}
+.prow-tag{font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--sage);margin-bottom:0.25rem}
+.prow-name{font-family:'Fraunces',serif;font-size:1rem;font-weight:300;color:var(--espresso)}
+.prow-loc{font-size:0.68rem;color:var(--muted);margin-top:0.15rem}
+.prow-arr{font-size:0.85rem;color:var(--tan);transition:transform .3s;flex-shrink:0}
+.prow:hover .prow-arr,.prow.act .prow-arr{transform:translateX(4px);color:var(--sage)}
+.proj-vis{background:var(--cream);min-height:clamp(280px,45vw,480px);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.proj-vis svg{width:90%;max-width:380px}
+.pvl{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(44,32,22,0.82),transparent);padding:2rem 1.5rem 1.4rem}
+.pvl-tag{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sage-lt);margin-bottom:0.35rem}
+.pvl-name{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:200;color:white}
+@media(max-width:768px){.proj-layout{grid-template-columns:1fr}.proj-vis{min-height:55vw}}
+
+/* PROCESS */
+.process-s{background:var(--espresso)}
+.process-s .sl{color:var(--sage-lt)}
+.process-s .sl::before{background:var(--sage-lt)}
+.process-s .sh{color:var(--linen)}
+.process-s .sh em{color:var(--sage-lt)}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.06);margin-top:3rem}
+.proc{background:var(--espresso);padding:2rem 1.4rem;transition:background .4s}
+.proc:hover{background:#3a2e20}
+.proc-n{font-family:'Fraunces',serif;font-size:0.75rem;color:var(--sage-lt);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.5rem}
+.proc-n::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.07)}
+.proc-name{font-family:'Fraunces',serif;font-size:0.95rem;font-weight:300;color:var(--linen);margin-bottom:0.6rem}
+.proc-desc{font-size:0.74rem;color:rgba(237,229,212,0.42);line-height:1.85}
+@media(max-width:768px){.proc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){.proc-grid{grid-template-columns:1fr}}
+
+/* TESTIMONIALS */
+.testi-s{background:var(--cream)}
+.testi-grid{display:grid;grid-template-columns:1fr 2fr;gap:clamp(2rem,5vw,5rem);align-items:start;margin-top:3rem}
+.t-bigq{font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.55;color:var(--espresso);border-left:2px solid var(--terra);padding-left:1.4rem;margin-bottom:2rem}
+.t-bigq cite{display:block;margin-top:0.8rem;font-family:'DM Sans',sans-serif;font-style:normal;font-size:0.7rem;color:var(--muted)}
+.gbox{background:white;padding:1.1rem 1.4rem;box-shadow:0 2px 14px rgba(44,32,22,0.07);border-top:2px solid #FBBC04}
+.gbox-row{display:flex;align-items:center;gap:0.8rem}
+.g-stars{color:#FBBC04;font-size:0.95rem;letter-spacing:0.05em}
+.g-score{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:200;color:var(--espresso)}
+.g-inf{font-size:0.65rem;color:var(--muted);margin-top:0.2rem}
+.tcards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.tcard{background:var(--white);padding:1.6rem 1.4rem;transition:background .3s}
+.tcard:hover{background:white}
+.tc-stars{color:var(--terra);font-size:0.72rem;margin-bottom:0.85rem;letter-spacing:0.08em}
+.tc-text{font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:0.88rem;line-height:1.75;color:var(--espresso);margin-bottom:1.1rem}
+.tc-auth{display:flex;align-items:center;gap:0.6rem}
+.tc-av{width:1.8rem;height:1.8rem;border-radius:50%;background:var(--sage-pale);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:0.75rem;color:var(--sage);border:1px solid var(--sage-lt);flex-shrink:0}
+.tc-name{font-size:0.72rem;font-weight:500;color:var(--espresso)}
+.tc-loc{font-size:0.62rem;color:var(--muted)}
+@media(max-width:768px){.testi-grid{grid-template-columns:1fr}.tcards{grid-template-columns:1fr}}
+
+/* PRICING */
+.pricing-s{background:var(--linen)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3rem}
+.pc{background:var(--white);padding:2.2rem 1.8rem;position:relative}
+.pc.pop{background:var(--espresso)}
+.pctag{display:inline-block;background:var(--sage);color:white;font-size:0.52rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.22rem 0.65rem;margin-bottom:1.4rem}
+.pc-name{font-family:'Fraunces',serif;font-weight:300;font-size:1.05rem;color:var(--espresso);margin-bottom:0.35rem}
+.pop .pc-name{color:var(--linen)}
+.pc-price{font-family:'Fraunces',serif;font-weight:200;font-size:1.9rem;color:var(--brown);line-height:1}
+.pop .pc-price{color:var(--sage-lt)}
+.pc-note{font-size:0.68rem;color:var(--muted);margin-bottom:1.4rem;margin-top:0.2rem}
+.pop .pc-note{color:rgba(237,229,212,0.42)}
+.pc-div{height:1px;background:var(--border);margin-bottom:1.4rem}
+.pop .pc-div{background:rgba(255,255,255,0.1)}
+.pc-feats{list-style:none;display:flex;flex-direction:column;gap:0.65rem}
+.pc-feats li{font-size:0.76rem;color:var(--muted);display:flex;align-items:flex-start;gap:0.55rem;line-height:1.5}
+.pop .pc-feats li{color:rgba(237,229,212,0.52)}
+.pc-feats li::before{content:'✓';color:var(--sage);flex-shrink:0;font-size:0.68rem;margin-top:1px}
+.pop .pc-feats li::before{color:var(--sage-lt)}
+.pc-cta{display:block;text-align:center;margin-top:1.8rem;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.85rem;border:1px solid var(--border);color:var(--espresso);transition:all .3s}
+.pc-cta:hover{background:var(--espresso);color:var(--linen);border-color:var(--espresso)}
+.pop .pc-cta{background:var(--sage);color:white;border-color:var(--sage)}
+.pop .pc-cta:hover{background:var(--sage-lt);color:var(--espresso)}
+@media(max-width:768px){.price-grid{grid-template-columns:1fr}}
+
+/* CTA */
+.cta-wrap{display:grid;grid-template-columns:1fr 1fr;background:var(--sage)}
+.cta-l{padding:clamp(3rem,6vw,5rem) clamp(1.2rem,5vw,4rem);display:flex;flex-direction:column;justify-content:center}
+.cta-h{font-family:'Fraunces',serif;font-weight:200;font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.15;color:white;margin-bottom:1.1rem}
+.cta-h em{font-style:italic}
+.cta-sub{font-size:0.85rem;color:rgba(255,255,255,0.7);line-height:1.85;max-width:400px;margin-bottom:1.8rem}
+.cta-contacts{display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1.8rem}
+.cta-contacts a{font-size:0.8rem;color:rgba(255,255,255,0.78);display:flex;align-items:center;gap:0.55rem;transition:color .3s}
+.cta-contacts a:hover{color:white}
+.cta-btns{display:flex;flex-wrap:wrap;gap:0.7rem}
+.btn-w{display:inline-flex;align-items:center;gap:0.5rem;background:white;color:var(--espresso);padding:0.88rem 1.8rem;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;transition:background .3s;white-space:nowrap}
+.btn-w:hover{background:var(--linen)}
+.btn-ow{display:inline-flex;align-items:center;gap:0.5rem;border:1px solid rgba(255,255,255,0.48);color:white;padding:0.88rem 1.6rem;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;transition:all .3s;white-space:nowrap}
+.btn-ow:hover{border-color:white;background:rgba(255,255,255,0.1)}
+.cta-r{background:var(--sage-lt);display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:280px}
+.cta-r svg{width:85%;max-width:340px}
+@media(max-width:768px){.cta-wrap{grid-template-columns:1fr}.cta-r{display:none}}
+
+/* FOOTER */
+footer{background:var(--espresso);padding:clamp(3rem,5vw,4.5rem) clamp(1.2rem,5vw,4rem) 0}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:clamp(1.5rem,3vw,3rem);padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.07)}
+.flogo{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:300;color:var(--linen);letter-spacing:0.07em;display:block;margin-bottom:0.9rem}
+.flogo span{color:var(--sage-lt)}
+.ftagline{font-size:0.78rem;color:rgba(237,229,212,0.36);line-height:1.9;margin-bottom:1.4rem}
+.fsoc{display:flex;gap:0.55rem}
+.fsoc a{width:2rem;height:2rem;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.62rem;color:rgba(237,229,212,0.32);transition:all .3s}
+.fsoc a:hover{border-color:var(--sage-lt);color:var(--sage-lt)}
+.fcol h5{font-size:0.56rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--sage-lt);margin-bottom:1.1rem}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.fcol a{font-size:0.76rem;color:rgba(237,229,212,0.36);transition:color .3s}
+.fcol a:hover{color:var(--linen)}
+.footer-bot{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;font-size:0.62rem;color:rgba(237,229,212,0.2);flex-wrap:wrap;gap:0.4rem}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}.footer-bot{justify-content:center;text-align:center}}
+@media(max-width:420px){.footer-grid{grid-template-columns:1fr}}
+
+/* WA */
+.wa{position:fixed;bottom:1.4rem;right:1.4rem;z-index:500;width:2.9rem;height:2.9rem;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 4px 18px rgba(37,211,102,0.42);animation:wap 2.5s ease-in-out infinite;transition:transform .3s}
+.wa:hover{transform:scale(1.1)}
+@keyframes wap{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,0.42)}50%{box-shadow:0 4px 30px rgba(37,211,102,0.68)}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#services" onclick="closeNav()">Services</a>
+  <a href="#projects" onclick="closeNav()">Projects</a>
+  <a href="#testimonials" onclick="closeNav()">Reviews</a>
+  <a href="#pricing" onclick="closeNav()">Pricing</a>
+  <a href="#contact" class="mob-cta-btn" onclick="closeNav()">Book Free Consult</a>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo"><div class="logo-dot"></div>Vedaa Interia</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Free Consult</a></li>
+    </ul>
+    <button class="hamburger" id="ham" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="hero-chip"><div class="hero-chip-dot"></div>Interior Design Studio · Ravet, Pune</div>
+    <h1 class="hero-h">We craft homes<br>that feel <em>warm,</em><br><span class="hero-stroke">personal.</span></h1>
+    <p class="hero-sub">Vedaa Interia designs interiors across Pune that reflect who you are — blending organic materials, earthy tones, and thoughtful layouts that work for how you actually live.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-dark">Book Free Consultation</a>
+      <a href="https://wa.me/917722017110" class="btn-wa" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">7+</div><div class="hstat-l">Years</div></div>
+      <div class="hstat"><div class="hstat-n">200+</div><div class="hstat-l">Projects</div></div>
+      <div class="hstat"><div class="hstat-n">5★</div><div class="hstat-l">Rating</div></div>
+      <div class="hstat"><div class="hstat-n">180+</div><div class="hstat-l">Families</div></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <svg class="hero-svg" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="700" fill="#EDE5D4"/>
+      <rect x="0" y="0" width="600" height="500" fill="#E8DCC8"/>
+      <rect x="0" y="500" width="600" height="200" fill="#D4C4A8"/>
+      <rect x="0" y="340" width="600" height="6" fill="#D4C0A0"/>
+      <line x1="0" y1="518" x2="600" y2="518" stroke="#C4B498" stroke-width="1.2"/><line x1="0" y1="550" x2="600" y2="550" stroke="#C4B498" stroke-width="1.2"/><line x1="0" y1="582" x2="600" y2="582" stroke="#C4B498" stroke-width="1.2"/><line x1="0" y1="614" x2="600" y2="614" stroke="#C4B498" stroke-width="1.2"/><line x1="0" y1="646" x2="600" y2="646" stroke="#C4B498" stroke-width="1.2"/><line x1="75" y1="500" x2="75" y2="700" stroke="#C4B498" stroke-width="0.7"/><line x1="150" y1="500" x2="150" y2="700" stroke="#C4B498" stroke-width="0.7"/><line x1="225" y1="500" x2="225" y2="700" stroke="#C4B498" stroke-width="0.7"/><line x1="300" y1="500" x2="300" y2="700" stroke="#C4B498" stroke-width="0.7"/><line x1="375" y1="500" x2="375" y2="700" stroke="#C4B498" stroke-width="0.7"/><line x1="450" y1="500" x2="450" y2="700" stroke="#C4B498" stroke-width="0.7"/><line x1="525" y1="500" x2="525" y2="700" stroke="#C4B498" stroke-width="0.7"/>
+      <rect x="190" y="40" width="220" height="270" fill="#C8DCE8" fill-opacity="0.5" stroke="#C8B898" stroke-width="2"/>
+      <line x1="300" y1="40" x2="300" y2="310" stroke="#C8B898" stroke-width="1.5"/><line x1="190" y1="175" x2="410" y2="175" stroke="#C8B898" stroke-width="1.5"/>
+      <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF8E0" stop-opacity="0.85"/><stop offset="100%" stop-color="#FFF8E0" stop-opacity="0.05"/></linearGradient><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C8AD88"/><stop offset="100%" stop-color="#B89A72"/></linearGradient></defs>
+      <rect x="190" y="40" width="220" height="270" fill="url(#wg)" opacity="0.4"/>
+      <rect x="40" y="75" width="105" height="132" fill="#DDD0BA" stroke="#C8B898" stroke-width="1.5"/><rect x="52" y="86" width="81" height="110" fill="none" stroke="#C8B49A" stroke-width="0.8"/><ellipse cx="92" cy="141" rx="26" ry="26" fill="#A8BF98" fill-opacity="0.42"/><ellipse cx="92" cy="131" rx="14" ry="14" fill="#8A9E7E" fill-opacity="0.36"/>
+      <rect x="478" y="115" width="6" height="75" fill="#B89878"/><ellipse cx="481" cy="113" rx="16" ry="7" fill="#D4B880" fill-opacity="0.55" stroke="#C8A870" stroke-width="1"/>
+      <rect x="88" y="388" width="384" height="112" rx="8" fill="url(#sg)"/><rect x="78" y="396" width="404" height="94" rx="6" fill="#CCAC84"/>
+      <rect x="91" y="390" width="120" height="92" rx="5" fill="#D4B890" stroke="#C4A878" stroke-width="0.8"/><rect x="220" y="390" width="120" height="92" rx="5" fill="#D4B890" stroke="#C4A878" stroke-width="0.8"/><rect x="349" y="390" width="119" height="92" rx="5" fill="#D4B890" stroke="#C4A878" stroke-width="0.8"/>
+      <rect x="82" y="366" width="396" height="30" rx="6" fill="#C0A27A"/>
+      <rect x="74" y="378" width="20" height="94" rx="4" fill="#C0A07A"/><rect x="466" y="378" width="20" height="94" rx="4" fill="#C0A07A"/>
+      <rect x="94" y="498" width="14" height="10" rx="3" fill="#9A7850"/><rect x="452" y="498" width="14" height="10" rx="3" fill="#9A7850"/>
+      <path d="M349 390 Q386 374 422 392 L420 482 Q385 465 349 482Z" fill="#A8BF98" fill-opacity="0.62"/>
+      <rect x="163" y="518" width="234" height="10" rx="3" fill="#B89878"/><rect x="172" y="528" width="5" height="28" rx="2" fill="#A08860"/><rect x="383" y="528" width="5" height="28" rx="2" fill="#A08860"/>
+      <rect x="267" y="498" width="14" height="22" rx="4" fill="#8A9E7E"/><ellipse cx="274" cy="498" rx="11" ry="4" fill="#7A9068"/><line x1="274" y1="480" x2="274" y2="498" stroke="#6A8050" stroke-width="2"/><ellipse cx="274" cy="476" rx="9" ry="9" fill="#9AB888" fill-opacity="0.72"/>
+      <rect x="310" y="506" width="46" height="11" rx="2" fill="#C8A870"/><line x1="310" y1="511" x2="356" y2="511" stroke="#B89860" stroke-width="0.8"/>
+      <rect x="222" y="498" width="8" height="22" rx="2" fill="#E8DCC8"/><line x1="226" y1="495" x2="226" y2="498" stroke="#C8A860" stroke-width="1.5"/>
+      <line x1="58" y1="195" x2="58" y2="508" stroke="#A88860" stroke-width="4"/><ellipse cx="58" cy="508" rx="15" ry="5" fill="#8A6840"/><path d="M27 193 Q58 164 89 193" fill="#CCAA70" stroke="#B89A60" stroke-width="1.5"/>
+      <rect x="492" y="432" width="46" height="32" rx="4" fill="#9A7850"/><rect x="500" y="422" width="30" height="14" rx="3" fill="#886840"/>
+      <ellipse cx="515" cy="368" rx="28" ry="38" fill="#8A9E7E" fill-opacity="0.62"/><ellipse cx="528" cy="382" rx="20" ry="28" fill="#7A9068" fill-opacity="0.52"/><ellipse cx="502" cy="376" rx="18" ry="26" fill="#9AB888" fill-opacity="0.52"/><ellipse cx="515" cy="354" rx="12" ry="16" fill="#A8C098" fill-opacity="0.48"/><line x1="515" y1="422" x2="515" y2="368" stroke="#6A8050" stroke-width="2"/>
+      <rect x="447" y="398" width="40" height="5" rx="2" fill="#B89878"/><rect x="451" y="403" width="4" height="28" fill="#A08060"/><rect x="479" y="403" width="4" height="28" fill="#A08060"/>
+      <rect x="461" y="373" width="4" height="26" fill="#A88860"/><path d="M451 371 Q463 358 475 371" fill="#E8D4A8" stroke="#D4C090" stroke-width="1"/>
+      <ellipse cx="300" cy="530" rx="158" ry="16" fill="#C4A882" fill-opacity="0.28"/><ellipse cx="300" cy="530" rx="140" ry="11" fill="none" stroke="#B89870" stroke-width="1" stroke-dasharray="5 4" opacity="0.5"/>
+    </svg>
+    <div class="hero-badge"><div class="hb-label">Serving all of Pune</div><div class="hb-val">Ravet · Wakad · Hinjewadi</div></div>
+    <div class="hero-pill">Free Consultation</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-inner">
+  <span class="tick-item">Living Rooms</span><span class="tick-item">Modular Kitchens</span><span class="tick-item">Master Bedrooms</span><span class="tick-item">Space Planning</span><span class="tick-item">3D Visualization</span><span class="tick-item">Full Renovation</span><span class="tick-item">Luxury Furnishing</span><span class="tick-item">Wardrobes & Storage</span><span class="tick-item">False Ceilings</span><span class="tick-item">Ravet · Wakad · Kothrud · Hinjewadi</span>
+  <span class="tick-item">Living Rooms</span><span class="tick-item">Modular Kitchens</span><span class="tick-item">Master Bedrooms</span><span class="tick-item">Space Planning</span><span class="tick-item">3D Visualization</span><span class="tick-item">Full Renovation</span><span class="tick-item">Luxury Furnishing</span><span class="tick-item">Wardrobes & Storage</span><span class="tick-item">False Ceilings</span><span class="tick-item">Ravet · Wakad · Kothrud · Hinjewadi</span>
+</div></div>
+
+<!-- ABOUT -->
+<section class="s about-s rv" id="about">
+  <div class="sl">About Vedaa Interia</div>
+  <h2 class="sh">We design warmth<br>into every <em>corner</em></h2>
+  <div class="about-grid">
+    <div>
+      <blockquote class="about-quote">"The best rooms have something to say about the people who live in them."<cite>— David Hicks</cite></blockquote>
+      <p class="about-para">Vedaa Interia was founded on a belief that beautiful spaces shouldn't be a luxury reserved for the few. Led by Atul Patil, we're a Ravet-based team of designers working across Pune — bringing together craftsmanship, creativity, and a deep respect for how you live.</p>
+      <p class="about-para">Every project begins with listening. We study your light, your lifestyle, your family's rhythms — then design a space that feels effortlessly yours. From the first sketch to the final handover, we're with you every step.</p>
+      <div class="vals">
+        <div class="val"><div class="val-i">🌿</div><div class="val-t">Organic Materials</div><div class="val-d">Natural textures and warm woods that age beautifully</div></div>
+        <div class="val"><div class="val-i">⏱</div><div class="val-t">On-Time Delivery</div><div class="val-d">We commit to timelines and honour them — always</div></div>
+        <div class="val"><div class="val-i">📋</div><div class="val-t">Transparent Pricing</div><div class="val-d">Clear quotes before any work begins. No surprises</div></div>
+        <div class="val"><div class="val-i">🎨</div><div class="val-t">Bespoke Design</div><div class="val-d">Never a template — always tailored to you</div></div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-img">
+        <svg viewBox="0 0 340 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="270" fill="#DDD0B8"/>
+          <rect y="195" width="340" height="75" fill="#CBBFA8"/>
+          <rect x="0" y="0" width="340" height="195" fill="#EAE0D0"/>
+          <rect x="0" y="152" width="340" height="5" fill="#D8CCBA"/>
+          <rect x="120" y="18" width="100" height="115" fill="#C8D8E8" fill-opacity="0.48" stroke="#C4B898" stroke-width="1.5"/>
+          <line x1="170" y1="18" x2="170" y2="133" stroke="#C4B898" stroke-width="1"/><line x1="120" y1="76" x2="220" y2="76" stroke="#C4B898" stroke-width="1"/>
+          <path d="M118 18 Q108 75 112 133 L122 133 Q118 75 128 18Z" fill="#D8C8A8" fill-opacity="0.65"/>
+          <path d="M222 18 Q232 75 228 133 L218 133 Q222 75 212 18Z" fill="#D8C8A8" fill-opacity="0.65"/>
+          <rect x="48" y="120" width="244" height="92" rx="4" fill="#C8B090"/>
+          <rect x="48" y="115" width="244" height="16" rx="3" fill="#B8A080"/>
+          <rect x="58" y="117" width="90" height="13" rx="3" fill="#E0CCAA"/><rect x="192" y="117" width="90" height="13" rx="3" fill="#E0CCAA"/>
+          <rect x="48" y="157" width="244" height="55" rx="2" fill="#B4C0A4"/>
+          <line x1="48" y1="170" x2="292" y2="170" stroke="#A8B498" stroke-width="1"/>
+          <line x1="80" y1="115" x2="80" y2="133" stroke="#A89070" stroke-width="1"/><line x1="110" y1="115" x2="110" y2="133" stroke="#A89070" stroke-width="1"/><line x1="140" y1="115" x2="140" y2="133" stroke="#A89070" stroke-width="1"/><line x1="200" y1="115" x2="200" y2="133" stroke="#A89070" stroke-width="1"/><line x1="230" y1="115" x2="230" y2="133" stroke="#A89070" stroke-width="1"/><line x1="260" y1="115" x2="260" y2="133" stroke="#A89070" stroke-width="1"/>
+          <rect x="13" y="152" width="32" height="50" rx="2" fill="#C8B090"/><rect x="13" y="152" width="32" height="6" fill="#B8A080"/>
+          <rect x="295" y="152" width="32" height="50" rx="2" fill="#C8B090"/><rect x="295" y="152" width="32" height="6" fill="#B8A080"/>
+          <rect x="26" y="136" width="4" height="18" fill="#A88860"/><path d="M17 135 Q28 124 39 135" fill="#E8D4A8" stroke="#D4C090" stroke-width="1"/>
+          <rect x="304" y="135" width="9" height="16" rx="2" fill="#8A7050"/><ellipse cx="308" cy="126" rx="10" ry="11" fill="#8A9E7E" fill-opacity="0.68"/>
+          <line x1="0" y1="208" x2="340" y2="208" stroke="#C4B498" stroke-width="1"/><line x1="0" y1="224" x2="340" y2="224" stroke="#C4B498" stroke-width="1"/><line x1="0" y1="240" x2="340" y2="240" stroke="#C4B498" stroke-width="1"/><line x1="0" y1="256" x2="340" y2="256" stroke="#C4B498" stroke-width="1"/>
+          <ellipse cx="170" cy="210" rx="110" ry="12" fill="#C4A882" fill-opacity="0.32"/><ellipse cx="170" cy="210" rx="95" ry="8" fill="none" stroke="#B89870" stroke-width="1" stroke-dasharray="4 3" opacity="0.45"/>
+        </svg>
+      </div>
+      <div class="about-stats-row">
+        <div class="astat"><div class="astat-n">7+</div><div class="astat-l">Years</div></div>
+        <div class="astat"><div class="astat-n">200+</div><div class="astat-l">Homes</div></div>
+        <div class="astat"><div class="astat-n">5★</div><div class="astat-l">Google</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="s services-s rv" id="services">
+  <div class="svc-head">
+    <div><div class="sl">Our Services</div><h2 class="sh">Everything your<br>home <em>deserves</em></h2></div>
+    <p>End-to-end interior services with one point of contact throughout — from sketch to final handover.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc"><div class="svc-n">01</div><div class="svc-ico">🪴</div><div class="svc-name">Design Consultation</div><div class="svc-desc">Free site visit to understand your lifestyle and budget. We craft a thoughtful brief before a single line is drawn.</div></div>
+    <div class="svc"><div class="svc-n">02</div><div class="svc-ico">📐</div><div class="svc-name">Space Planning & 3D</div><div class="svc-desc">Detailed floor plans and photorealistic 3D renders so you see your home before any work begins.</div></div>
+    <div class="svc"><div class="svc-n">03</div><div class="svc-ico">🍳</div><div class="svc-name">Modular Kitchens</div><div class="svc-desc">L-shaped, parallel, island layouts with premium hardware and finishes that are beautiful and built to last.</div></div>
+    <div class="svc"><div class="svc-n">04</div><div class="svc-ico">🛋️</div><div class="svc-name">Furnishing & Styling</div><div class="svc-desc">Curated furniture, fabrics, art and accessories sourced to complete every room with warmth.</div></div>
+    <div class="svc"><div class="svc-n">05</div><div class="svc-ico">🏠</div><div class="svc-name">Full Home Renovation</div><div class="svc-desc">POP, electrical, flooring, carpentry, laminates, finishing — one team, one timeline, weekly updates.</div></div>
+    <div class="svc"><div class="svc-n">06</div><div class="svc-ico">✨</div><div class="svc-name">Premium Finishes</div><div class="svc-desc">Statement lighting, bespoke joinery, artisanal details — the elements that make a home unforgettable.</div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="s projects-s rv" id="projects">
+  <div class="proj-head">
+    <div><div class="sl">Our Portfolio</div><h2 class="sh">Selected <em>Projects</em></h2></div>
+    <a href="#contact" class="proj-see">View All →</a>
+  </div>
+  <div class="proj-layout">
+    <div class="proj-list">
+      <div class="prow act" onclick="setP(this,'3 BHK Full Home · Wakad','The Kamdi Residence')">
+        <div><div class="prow-tag">3 BHK Full Home · Wakad</div><div class="prow-name">The Kamdi Residence</div><div class="prow-loc">Living · Dining · Kitchen · 3 Bedrooms</div></div>
+        <span class="prow-arr">→</span>
+      </div>
+      <div class="prow" onclick="setP(this,'Modular Kitchen · Kiwale','Doifode Home')">
+        <div><div class="prow-tag">Modular Kitchen · Kiwale</div><div class="prow-name">Doifode Home</div><div class="prow-loc">L-Shaped · Premium Hardware</div></div>
+        <span class="prow-arr">→</span>
+      </div>
+      <div class="prow" onclick="setP(this,'Master Suite · Ravet','Malik Apartment')">
+        <div><div class="prow-tag">Master Suite · Ravet</div><div class="prow-name">Malik Apartment</div><div class="prow-loc">Bedroom · Wardrobe · Study Nook</div></div>
+        <span class="prow-arr">→</span>
+      </div>
+      <div class="prow" onclick="setP(this,'Living & Dining · Ravet','Ratre Family Home')">
+        <div><div class="prow-tag">Living & Dining · Ravet</div><div class="prow-name">Ratre Family Home</div><div class="prow-loc">Open Plan · Custom TV Unit</div></div>
+        <span class="prow-arr">→</span>
+      </div>
+      <div class="prow" onclick="setP(this,'Full Home · Pune','Potdar Residence')">
+        <div><div class="prow-tag">Full Home · Pune</div><div class="prow-name">Potdar Residence</div><div class="prow-loc">2 BHK Complete Interior Design</div></div>
+        <span class="prow-arr">→</span>
+      </div>
+    </div>
+    <div class="proj-vis">
+      <svg viewBox="0 0 400 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="360" fill="#E8DCC8"/>
+        <rect y="268" width="400" height="92" fill="#D4C4A8"/>
+        <rect x="118" y="28" width="164" height="204" fill="#C8DCE8" fill-opacity="0.5" stroke="#C8B898" stroke-width="1.5"/>
+        <line x1="200" y1="28" x2="200" y2="232" stroke="#C8B898" stroke-width="1"/><line x1="118" y1="130" x2="282" y2="130" stroke="#C8B898" stroke-width="1"/>
+        <rect x="48" y="218" width="304" height="78" rx="6" fill="#C8A878"/>
+        <rect x="38" y="226" width="324" height="64" rx="4" fill="#CCAD84"/>
+        <rect x="52" y="220" width="92" height="70" rx="3" fill="#D4B890"/><rect x="154" y="220" width="92" height="70" rx="3" fill="#D4B890"/><rect x="256" y="220" width="86" height="70" rx="3" fill="#D4B890"/>
+        <rect x="42" y="202" width="316" height="24" rx="4" fill="#C0A27A"/>
+        <rect x="128" y="298" width="144" height="8" rx="2" fill="#B89A78"/>
+        <rect x="138" y="306" width="4" height="22" fill="#A08060"/><rect x="258" y="306" width="4" height="22" fill="#A08060"/>
+        <path d="M256 220 Q290 206 324 222 L322 290 Q286 272 256 290Z" fill="#A8BF98" fill-opacity="0.62"/>
+        <rect x="336" y="252" width="42" height="28" rx="3" fill="#9A7850"/>
+        <ellipse cx="357" cy="220" rx="22" ry="28" fill="#8FAA80" fill-opacity="0.62"/><ellipse cx="368" cy="232" rx="15" ry="20" fill="#7A9A6A" fill-opacity="0.48"/>
+        <line x1="52" y1="152" x2="52" y2="300" stroke="#A88860" stroke-width="3"/><ellipse cx="52" cy="300" rx="11" ry="4" fill="#8A6840"/>
+        <path d="M30 150 Q52 131 74 150" fill="#CCAA70" stroke="#B89A60" stroke-width="1.5"/>
+        <ellipse cx="200" cy="282" rx="122" ry="13" fill="#C4A882" fill-opacity="0.28"/><ellipse cx="200" cy="282" rx="105" ry="9" fill="none" stroke="#B89870" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
+        <line x1="0" y1="280" x2="400" y2="280" stroke="#C4B498" stroke-width="1"/><line x1="0" y1="302" x2="400" y2="302" stroke="#C4B498" stroke-width="1"/><line x1="0" y1="324" x2="400" y2="324" stroke="#C4B498" stroke-width="1"/><line x1="0" y1="346" x2="400" y2="346" stroke="#C4B498" stroke-width="1"/>
+      </svg>
+      <div class="pvl"><div class="pvl-tag" id="pvTag">3 BHK Full Home · Wakad</div><div class="pvl-name" id="pvName">The Kamdi Residence</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="s process-s rv" id="process">
+  <div class="sl">How It Works</div>
+  <h2 class="sh">From first call<br>to <em>final handover</em></h2>
+  <div class="proc-grid">
+    <div class="proc"><div class="proc-n">01</div><div class="proc-name">Free Site Visit</div><div class="proc-desc">We visit, study the space, listen to your needs and give a clear no-obligation estimate.</div></div>
+    <div class="proc"><div class="proc-n">02</div><div class="proc-name">Design & 3D Render</div><div class="proc-desc">Detailed layouts and photorealistic 3D visuals — revised until every detail is perfect.</div></div>
+    <div class="proc"><div class="proc-n">03</div><div class="proc-name">Material Selection</div><div class="proc-desc">We guide you through laminates, tiles, fabrics and finishes within your budget.</div></div>
+    <div class="proc"><div class="proc-n">04</div><div class="proc-name">Build & Handover</div><div class="proc-desc">Skilled craftsmen execute with weekly updates. We hand over spotless — on time.</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="s testi-s rv" id="testimonials">
+  <div class="sl">Client Stories</div>
+  <h2 class="sh">What families <em>say</em></h2>
+  <div class="testi-grid">
+    <div>
+      <blockquote class="t-bigq">"From the first call to the final handover, they made the entire process feel effortless. We couldn't have imagined it turning out this beautiful."<cite>— Mrs. Pragya Ratre, Pune</cite></blockquote>
+      <div class="gbox">
+        <div class="gbox-row"><div class="g-stars">★★★★★</div><div class="g-score">5.0</div></div>
+        <div class="g-inf">40+ Google Reviews · Highly Rated in Pune</div>
+      </div>
+    </div>
+    <div class="tcards">
+      <div class="tcard"><div class="tc-stars">★★★★★</div><div class="tc-text">"Atul gave us commitment from day one. Transparent, quality-oriented, competitive rates."</div><div class="tc-auth"><div class="tc-av">R</div><div><div class="tc-name">Rohan Malik</div><div class="tc-loc">Ravet, Pune</div></div></div></div>
+      <div class="tcard"><div class="tc-stars">★★★★★</div><div class="tc-text">"My kitchen looks exactly as I dreamed. Nice creativity, completed as per my wish."</div><div class="tc-auth"><div class="tc-av">N</div><div><div class="tc-name">Neha & Pankaj Doifode</div><div class="tc-loc">Kiwale, Pune</div></div></div></div>
+      <div class="tcard"><div class="tc-stars">★★★★★</div><div class="tc-text">"Classy, modern, practical. Excellent thought process and a keen sense of aesthetics."</div><div class="tc-auth"><div class="tc-av">C</div><div><div class="tc-name">Ms. Chetna K P</div><div class="tc-loc">Pune</div></div></div></div>
+      <div class="tcard"><div class="tc-stars">★★★★★</div><div class="tc-text">"High quality work, done in reasonable price. Really appreciate the entire team."</div><div class="tc-auth"><div class="tc-av">S</div><div><div class="tc-name">Mr. & Mrs. Sudhir Mali</div><div class="tc-loc">Pune</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="s pricing-s rv" id="pricing">
+  <div class="sl">Investment</div>
+  <h2 class="sh">Honest, <em>transparent</em> pricing</h2>
+  <div class="price-grid">
+    <div class="pc"><div class="pc-name">Starter</div><div class="pc-price">₹4K – 8K</div><div class="pc-note">Single room or consultation</div><div class="pc-div"></div><ul class="pc-feats"><li>One-room complete interior</li><li>Design consultation included</li><li>2D layout plan</li><li>Material guidance</li><li>Execution support</li></ul><a href="#contact" class="pc-cta">Get Started</a></div>
+    <div class="pc pop"><div class="pctag">Most Popular</div><div class="pc-name">Full Home</div><div class="pc-price">₹8K – 25K</div><div class="pc-note">2–3 BHK complete interior</div><div class="pc-div"></div><ul class="pc-feats"><li>Full home design & execution</li><li>3D visualization included</li><li>Modular kitchen + wardrobes</li><li>Material & finish selection</li><li>Dedicated project manager</li><li>On-time delivery guarantee</li></ul><a href="#contact" class="pc-cta">Book Consultation</a></div>
+    <div class="pc"><div class="pc-name">Bespoke Luxury</div><div class="pc-price">₹25K+</div><div class="pc-note">Premium custom projects</div><div class="pc-div"></div><ul class="pc-feats"><li>Bespoke luxury design</li><li>Imported materials available</li><li>Statement furniture & lighting</li><li>Full project management</li><li>Post-handover support</li><li>Annual maintenance option</li></ul><a href="#contact" class="pc-cta">Enquire Now</a></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap rv" id="contact">
+  <div class="cta-l">
+    <h2 class="cta-h">Your dream home<br>is <em>one call away.</em></h2>
+    <p class="cta-sub">Book a free consultation — we visit your site, understand your vision, and give you a clear, no-obligation estimate.</p>
+    <div class="cta-contacts">
+      <a href="tel:+917722017110">📞 +91 77220 17110</a>
+      <a href="mailto:vedaainteria@gmail.com">✉️ vedaainteria@gmail.com</a>
+      <a href="#">📍 Ravet, Pune · 9 AM – 9 PM Daily</a>
+    </div>
+    <div class="cta-btns">
+      <a href="https://wa.me/917722017110" class="btn-w" target="_blank">💬 WhatsApp Now</a>
+      <a href="tel:+917722017110" class="btn-ow">📞 Call Us</a>
+    </div>
+  </div>
+  <div class="cta-r">
+    <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="360" height="320" fill="#B4C0A4"/>
+      <rect y="218" width="360" height="102" fill="#A8B498"/>
+      <rect x="0" y="0" width="360" height="218" fill="#C0D0B0"/>
+      <rect x="18" y="18" width="102" height="78" fill="#C8B898" stroke="#B8A888" stroke-width="1"/><rect x="130" y="18" width="102" height="78" fill="#C8B898" stroke="#B8A888" stroke-width="1"/><rect x="242" y="18" width="100" height="78" fill="#C8B898" stroke="#B8A888" stroke-width="1"/>
+      <rect x="60" y="54" width="18" height="4" rx="2" fill="#A08060"/><rect x="172" y="54" width="18" height="4" rx="2" fill="#A08060"/><rect x="283" y="54" width="18" height="4" rx="2" fill="#A08060"/>
+      <rect x="0" y="102" width="360" height="13" fill="#D4C8A8"/>
+      <rect x="0" y="115" width="112" height="107" fill="#C4B490" stroke="#B4A480" stroke-width="1"/>
+      <rect x="120" y="115" width="120" height="107" fill="#C4B490" stroke="#B4A480" stroke-width="1"/>
+      <rect x="248" y="115" width="112" height="107" fill="#C4B490" stroke="#B4A480" stroke-width="1"/>
+      <rect x="44" y="165" width="22" height="4" rx="2" fill="#A08060"/><rect x="170" y="165" width="22" height="4" rx="2" fill="#A08060"/><rect x="296" y="165" width="22" height="4" rx="2" fill="#A08060"/>
+      <rect x="120" y="105" width="120" height="14" rx="1" fill="#D8D0C0"/>
+      <ellipse cx="155" cy="112" rx="20" ry="4" fill="#C0B8A8"/><ellipse cx="205" cy="112" rx="20" ry="4" fill="#C0B8A8"/>
+      <rect x="173" y="97" width="4" height="15" rx="2" fill="#B0A898"/><rect x="166" y="97" width="18" height="4" rx="2" fill="#B0A898"/>
+      <circle cx="30" cy="109" r="13" fill="#C4B498" stroke="#B4A488" stroke-width="1"/><circle cx="30" cy="109" r="7" fill="#B8A888"/>
+      <circle cx="78" cy="109" r="13" fill="#C4B498" stroke="#B4A488" stroke-width="1"/><circle cx="78" cy="109" r="7" fill="#B8A888"/>
+      <line x1="0" y1="232" x2="360" y2="232" stroke="#A0B090" stroke-width="1.2"/><line x1="0" y1="250" x2="360" y2="250" stroke="#A0B090" stroke-width="1.2"/><line x1="0" y1="268" x2="360" y2="268" stroke="#A0B090" stroke-width="1.2"/><line x1="0" y1="286" x2="360" y2="286" stroke="#A0B090" stroke-width="1.2"/><line x1="0" y1="304" x2="360" y2="304" stroke="#A0B090" stroke-width="1.2"/>
+      <line x1="60" y1="218" x2="60" y2="320" stroke="#A0B090" stroke-width="0.8"/><line x1="120" y1="218" x2="120" y2="320" stroke="#A0B090" stroke-width="0.8"/><line x1="180" y1="218" x2="180" y2="320" stroke="#A0B090" stroke-width="0.8"/><line x1="240" y1="218" x2="240" y2="320" stroke="#A0B090" stroke-width="0.8"/><line x1="300" y1="218" x2="300" y2="320" stroke="#A0B090" stroke-width="0.8"/>
+    </svg>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="flogo">Vedaa <span>Interia</span></a>
+      <p class="ftagline">Warm, personal interior design for families across Pune. Crafting spaces that feel like home — beautifully, thoughtfully, and on time.</p>
+      <div class="fsoc">
+        <a href="https://instagram.com/vedaainteria" target="_blank">In</a>
+        <a href="https://facebook.com/vedaainteriordesign" target="_blank">Fb</a>
+        <a href="https://youtube.com/@vedaainteria6506" target="_blank">Yt</a>
+        <a href="https://wa.me/917722017110" target="_blank">Wa</a>
+      </div>
+    </div>
+    <div class="fcol"><h5>Services</h5><ul><li><a href="#">Consultation</a></li><li><a href="#">Space Planning</a></li><li><a href="#">Modular Kitchen</a></li><li><a href="#">Furnishing</a></li><li><a href="#">Renovation</a></li></ul></div>
+    <div class="fcol"><h5>Company</h5><ul><li><a href="#">About Us</a></li><li><a href="#">Projects</a></li><li><a href="#">Testimonials</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div class="fcol"><h5>Contact</h5><ul><li><a href="tel:+917722017110">+91 77220 17110</a></li><li><a href="mailto:vedaainteria@gmail.com">vedaainteria@gmail.com</a></li><li><a href="#">Ravet, Pune</a></li><li><a href="#">9 AM – 9 PM Daily</a></li></ul></div>
+  </div>
+  <div class="footer-bot"><span>© 2025 Vedaa Interia. All rights reserved.</span><span>Best Interior Designers in Ravet, Wakad & Pune</span></div>
+</footer>
+
+<a href="https://wa.me/917722017110" class="wa" target="_blank">💬</a>
+
+<script>
+function toggleNav(){
+  const h=document.getElementById('ham'),m=document.getElementById('mobNav');
+  h.classList.toggle('open');m.classList.toggle('open');
+  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+}
+function closeNav(){
+  document.getElementById('ham').classList.remove('open');
+  document.getElementById('mobNav').classList.remove('open');
+  document.body.style.overflow='';
+}
+function setP(el,tag,name){
+  document.querySelectorAll('.prow').forEach(r=>r.classList.remove('act'));
+  el.classList.add('act');
+  document.getElementById('pvTag').textContent=tag;
+  document.getElementById('pvName').textContent=name;
+}
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')})},{threshold:0.06});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
